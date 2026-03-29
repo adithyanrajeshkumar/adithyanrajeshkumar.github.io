@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography — Adithyan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .photo-section { margin-bottom: 5rem; }
+    .photo-section h3 { margin-bottom: 0.8rem; }
+    .photo-section .sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+    /* Masonry/gallery overrides */
+    .photo-masonry { columns: 3; column-gap: 0.8rem; }
+    .photo-masonry img { margin-bottom: 0.8rem; }
+
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin: 2rem 0;
+    }
+    .photo-row img {
+      width: 100%; display: block;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+    .photo-row .tall { grid-row: span 2; }
+
+    @media (max-width: 700px) {
+      .photo-masonry { columns: 2; }
+      .photo-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html#work" class="back-link">← Back</a>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">AD</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="project-hero">
+    <span class="label">Photography · Drone · Documentary — Ongoing</span>
+    <h1>Through <em>the Lens</em></h1>
+    <div class="project-meta">
+      <div class="meta-item">
+        <span class="meta-label">Camera</span>
+        <span class="meta-value">Sony</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Range</span>
+        <span class="meta-value">Drone · Wildlife · Cultural · Urban</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Regions</span>
+        <span class="meta-value">Kerala, India · Europe</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <p>
+      Photography is where the impulse to look carefully meets the discipline
+      of being in the right place. This collection spans very different
+      subjects — but they share a common thread: a genuine interest in how
+      the world looks when you pay close attention to it.
+    </p>
+    <p>
+      From aerial perspectives that reveal patterns invisible from the ground,
+      to intimate cultural rituals captured at close range, to wildlife at
+      full charge — each image is about the quality of attention it took to
+      make it.
+    </p>
+
+    <!-- Theyyam -->
+    <div class="photo-section">
+      <h3>Theyyam</h3>
+      <p class="sub">Kerala ritual fire dance — a living tradition of spirit possession and ceremony</p>
+      <p>
+        Theyyam is one of Kerala's most ancient ritual art forms — a ceremonial
+        performance where the dancer embodies a deity, accompanied by fire,
+        drums, and incense smoke. These shots required patience, proximity,
+        and comfort in chaotic low-light conditions. The fire and ember
+        scatter create a natural drama that needs only to be captured, not
+        constructed.
+      </p>
+      <div class="photo-row">
+        <img src="assets/photography/theyyam1.jpg" alt="Theyyam performer surrounded by flames and embers" style="aspect-ratio:2/3;" />
+        <img src="assets/photography/theyyam2.jpg" alt="Theyyam performer seated with ceremonial fire beside them" style="aspect-ratio:2/3;" />
+        <img src="assets/photography/theyyam3.jpg" alt="Theyyam performer with large bonfire" style="aspect-ratio:2/3;" />
+      </div>
+    </div>
+
+    <!-- Drone -->
+    <div class="photo-section">
+      <h3>Aerial</h3>
+      <p class="sub">Drone photography — landscape and human geography from above</p>
+      <p>
+        Shooting from altitude collapses human scale and reveals the underlying
+        geometry of how we organise land and life. Rice terraces in Kerala show
+        the choreography of agriculture; a European riverside village shows how
+        communities nestle into geography. Both images work because of the
+        visual tension between human order and natural form.
+      </p>
+      <div class="img-grid-2">
+        <img src="assets/photography/drone-kerala.jpg" alt="Aerial drone shot of Kerala rice terraces and village" style="aspect-ratio:3/4; object-fit:cover;" />
+        <img src="assets/photography/drone-europe.jpg" alt="Aerial drone shot of European riverside village" style="aspect-ratio:3/4; object-fit:cover;" />
+      </div>
+    </div>
+
+    <!-- Wildlife -->
+    <div class="photo-section">
+      <h3>Wildlife</h3>
+      <p class="sub">Bengal tiger in motion — wildlife photography</p>
+      <p>
+        A Bengal tiger charging through shallow water, full tilt — one of
+        the most difficult subjects in wildlife photography. The image holds
+        because the eye contact is direct and the splash pattern frames the
+        movement naturally. Capturing this required a fast shutter, precise
+        timing, and a certain stillness of nerve.
+      </p>
+      <div class="img-full">
+        <img src="assets/photography/tiger.jpg" alt="Bengal tiger running through water" />
+      </div>
+    </div>
+
+    <!-- Urban -->
+    <div class="photo-section">
+      <h3>Urban</h3>
+      <p class="sub">City at dusk — street and architectural photography</p>
+      <p>
+        A crescent moon floats above a city at blue hour — the thin sliver of
+        light between day and night when artificial and natural illumination
+        compete. The silhouetted buildings and the small precise shape of the
+        moon create a quiet, contemplative image from an unremarkable urban
+        moment.
+      </p>
+      <div class="img-full">
+        <img src="assets/photography/urban-moon.jpg" alt="Crescent moon over city buildings at dusk" />
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>© 2025 Adithyan Rajesh Kumar</span>
+    <span>AD</span>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

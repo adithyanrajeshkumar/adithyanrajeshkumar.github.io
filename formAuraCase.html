@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormAura — Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cs-section { margin-bottom: 5rem; }
+    .cs-section h3 { margin-bottom: 1.2rem; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin: 2.5rem 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .process-step {
+      padding: 1.5rem 1.2rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .process-step:last-child { border-right: none; }
+    .step-num {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .step-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.4rem;
+      background: var(--surface);
+    }
+    .insight-card .ic-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .insight-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .quote-block {
+      border-left: 2px solid var(--accent);
+      padding: 1rem 1.5rem;
+      margin: 2rem 0;
+      background: var(--surface);
+    }
+    .quote-block p {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin: 0 0 0.5rem;
+    }
+    .quote-block span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .comp-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.2rem;
+    }
+    .comp-card.selected { border-color: var(--accent); }
+    .comp-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .comp-pro { font-size: 0.72rem; color: #6aaa6a; margin-bottom: 0.2rem; }
+    .comp-con { font-size: 0.72rem; color: #aa6a6a; }
+    .comp-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 2px 8px;
+      border-radius: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 0.82rem;
+    }
+    .spec-table th {
+      text-align: left;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 400;
+    }
+    .spec-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+    .spec-table td:first-child {
+      color: var(--text);
+      font-weight: 500;
+      width: 30%;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .refl-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.4rem;
+    }
+    .refl-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .refl-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .refl-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .webxr-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(0,229,255,0.06);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      color: #00E5FF;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 2rem 0;
+      transition: background 0.2s;
+    }
+    .webxr-link:hover { background: rgba(0,229,255,0.1); }
+    .webxr-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #00E5FF;
+      animation: pulse 1.4s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    @media (max-width: 800px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .process-step:last-child { border-bottom: none; }
+      .insight-grid, .reflection-grid { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="formAura.html" class="back-link">← Back to FormAura</a>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">AD</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="project-hero">
+    <span class="label">Case Study · AR Concept · 2025</span>
+    <h1>FormAura — <em>Design Process</em></h1>
+    <div class="project-meta">
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">Full Case Study</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Focus</span>
+        <span class="meta-value">Problem · Research · Decisions · Reflection</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <!-- Process map -->
+    <div class="process-steps">
+      <div class="process-step">
+        <span class="step-num">01</span>
+        <div class="step-title">Problem</div>
+        <div class="step-desc">Identifying the real gap in fitness coaching</div>
+      </div>
+      <div class="process-step">
+        <span class="step-num">02</span>
+        <div class="step-title">Research</div>
+        <div class="step-desc">User insight & existing solutions</div>
+      </div>
+      <div class="process-step">
+        <span class="step-num">03</span>
+        <div class="step-title">Concept</div>
+        <div class="step-desc">Defining the FormAura system</div>
+      </div>
+      <div class="process-step">
+        <span class="step-num">04</span>
+        <div class="step-title">Design</div>
+        <div class="step-desc">Sketches, UI, 3D, prototype</div>
+      </div>
+      <div class="process-step">
+        <span class="step-num">05</span>
+        <div class="step-title">Reflection</div>
+        <div class="step-desc">What worked, what didn't, what's next</div>
+      </div>
+    </div>
+
+    <!-- 01 PROBLEM -->
+    <div class="cs-section">
+      <h3>01 — The Problem</h3>
+      <p>
+        Most people who want to exercise correctly cannot afford a personal trainer.
+        And the alternatives — YouTube videos, fitness apps, gym mirrors — all share
+        the same fundamental flaw: they require you to look away from your body
+        to receive feedback about your body.
+      </p>
+      <p>
+        You pause, glance at a screen, correct, return to the exercise — and in
+        that interruption, the flow of training is lost. Worse, posture errors
+        happen in fractions of a second. By the time you've checked a screen,
+        the moment has passed. The damage is already done.
+      </p>
+
+      <div class="quote-block">
+        <p>"What if the feedback could be there, in the space with you — not something you look at, but something you look through?"</p>
+        <span>The question that started FormAura</span>
+      </div>
+
+      <p>
+        This led to a clearer problem statement: how do you deliver expert-level,
+        real-time posture coaching to anyone, anywhere, without interrupting
+        the physical act of training?
+      </p>
+    </div>
+
+    <!-- 02 RESEARCH -->
+    <div class="cs-section">
+      <h3>02 — Research & Insights</h3>
+      <p>
+        Before sketching anything, I looked at three areas: how people actually
+        train without a coach, what the existing technology landscape offers,
+        and where AR had been applied in physical contexts before.
+      </p>
+
+      <div class="insight-grid">
+        <div class="insight-card">
+          <span class="ic-label">Insight 01 — The mirror problem</span>
+          <p>Gym mirrors provide visual feedback but require turning your head — which itself distorts posture. They're better than nothing but fundamentally compromised as a feedback tool.</p>
+        </div>
+        <div class="insight-card">
+          <span class="ic-label">Insight 02 — App fatigue</span>
+          <p>Fitness apps with camera-based form correction (like Nike Training or AI personal trainers) exist — but they require propping a phone up, setting up a field of view, and looking at a small screen. The friction kills the habit.</p>
+        </div>
+        <div class="insight-card">
+          <span class="ic-label">Insight 03 — AR in sport</span>
+          <p>AR has been explored in professional sport (NFL HUDs, golf swing analysis, cycling heads-up metrics) but almost entirely for elite athletes with expensive setups. The consumer fitness space is wide open.</p>
+        </div>
+        <div class="insight-card">
+          <span class="ic-label">Insight 04 — The coach's real value</span>
+          <p>A personal trainer's value isn't just knowing what the correct form looks like — it's being physically present to catch errors the moment they happen. Presence matters. That's what no app currently offers.</p>
+        </div>
+      </div>
+
+      <p>
+        The research pointed clearly toward presence as the missing ingredient.
+        Not better video analysis — presence. The solution needed to feel
+        like someone was in the room with you.
+      </p>
+    </div>
+
+    <!-- 03 CONCEPT -->
+    <div class="cs-section">
+      <h3>03 — Defining the Concept</h3>
+      <p>
+        I considered three possible directions before committing to the FormAura system.
+        Each had real merit — the decision wasn't obvious.
+      </p>
+
+      <div class="comparison-grid">
+        <div class="comp-card">
+          <div class="comp-title">Direction A — Smart Mirror</div>
+          <div class="comp-pro">+ Already familiar form factor</div>
+          <div class="comp-pro">+ Large display surface</div>
+          <div class="comp-con">— Fixed location, can't travel</div>
+          <div class="comp-con">— Still requires you to look away</div>
+          <div class="comp-con">— High hardware cost</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-title">Direction B — Wearable haptics</div>
+          <div class="comp-pro">+ Completely eyes-free</div>
+          <div class="comp-pro">+ Portable</div>
+          <div class="comp-con">— Haptic feedback is imprecise</div>
+          <div class="comp-con">— Hard to communicate complex corrections</div>
+          <div class="comp-con">— No visual coaching presence</div>
+        </div>
+        <div class="comp-card selected">
+          <div class="comp-badge">Chosen</div>
+          <div class="comp-title">Direction C — AR glasses + sensor</div>
+          <div class="comp-pro">+ Coach appears in your space</div>
+          <div class="comp-pro">+ Eyes stay on movement</div>
+          <div class="comp-pro">+ Portable, works anywhere</div>
+          <div class="comp-con">— AR glasses not yet mainstream</div>
+          <div class="comp-con">— Requires hardware investment</div>
+        </div>
+      </div>
+
+      <p>
+        Direction C won because it was the only approach that solved the
+        presence problem. A smart mirror is still a screen. Haptics can't
+        show you what correct form looks like. Only AR allows the coach to
+        actually be there — in the room, at human scale, in your field of
+        vision — without requiring you to stop moving.
+      </p>
+      <p>
+        The hologram pod was added as an alternative access point for people
+        without AR glasses — projecting the coach from a device placed on the
+        floor, making the system accessible at different hardware price points.
+      </p>
+
+      <h3 style="margin-top:3rem;">The System</h3>
+      <p>
+        FormAura is built around three components working together:
+      </p>
+
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Function</th>
+            <th>Why it matters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wristband sensor</td>
+            <td>Reads motion, muscle engagement and biometrics in real time</td>
+            <td>The data source — converts physical movement into digital feedback without a camera needing to see you</td>
+          </tr>
+          <tr>
+            <td>AR glasses / hologram pod</td>
+            <td>Projects the holographic coach at human scale in the user's physical space</td>
+            <td>The presence layer — makes feedback spatial and immediate rather than screen-mediated</td>
+          </tr>
+          <tr>
+            <td>FormAura app</td>
+            <td>Session management, workout selection, analytics, history</td>
+            <td>The control layer — used before and after training, not during</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The key design decision was keeping the app out of the training session itself.
+        During a workout, the only interface is the HUD overlay in the glasses.
+        No phone. No tapping. No interruption.
+      </p>
+    </div>
+
+    <!-- 04 DESIGN -->
+    <div class="cs-section">
+      <h3>04 — Design Decisions</h3>
+
+      <p>
+        The sketch phase was where most real decisions happened. I drew the AR
+        glasses from multiple angles — not to make them look good, but to resolve
+        problems: where does the battery go without making the frame too heavy?
+        How does the touch control sit so it's reachable mid-exercise? How do
+        you make a camera unobtrusive on a visor?
+      </p>
+
+      <div class="img-full" style="margin:2rem 0;">
+        <img src="assets/formAura/ar-glasses-sketch.jpg" alt="FormAura AR glasses annotated sketch" />
+      </div>
+
+      <p>
+        The HUD design followed a core principle: the overlay should add
+        information without demanding attention. All key metrics — posture score,
+        rep count, heart rate — sit at the periphery. The coach figure
+        is central, but the data panels are designed to be glanceable,
+        not stared at.
+      </p>
+
+      <p>
+        Colour was a functional choice, not an aesthetic one. Cyan on black
+        maximises contrast in varied lighting conditions. Red signals errors
+        immediately — when posture breaks, the affected joint lights red in
+        the body diagram without requiring the user to read any text.
+      </p>
+
+      <h3 style="margin-top:3rem;">WebXR Experiment</h3>
+      <p>
+        To move beyond static renders and test how the concept actually feels
+        in space, I built a live WebXR prototype. It places a holographic
+        figure in your real environment using your phone or AR headset —
+        no app download required. The HUD panels simulate live posture,
+        heart rate and rep data.
+      </p>
+
+      <a href="webxr.html" class="webxr-link">
+        <div class="webxr-dot"></div>
+        Launch Live WebXR Experiment →
+      </a>
+
+      <p>
+        Building the WebXR prototype revealed something the renders couldn't:
+        scale matters enormously. A holographic coach at 1.7m tall placed
+        1.5m away feels very different from the same figure at 2.5m away.
+        The feeling of presence is highly sensitive to distance and scale —
+        this would be a critical variable to tune in a real deployment.
+      </p>
+    </div>
+
+    <!-- 05 REFLECTION -->
+    <div class="cs-section">
+      <h3>05 — Reflection</h3>
+
+      <div class="reflection-grid">
+        <div class="refl-card">
+          <span class="refl-label">What worked</span>
+          <h4>The core concept holds</h4>
+          <p>The presence idea — bringing coaching into physical space rather than mediated through a screen — is genuinely differentiated from everything that currently exists. Every person who saw the concept immediately understood the value proposition without explanation.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-label">What worked</span>
+          <h4>Sketching before rendering</h4>
+          <p>Starting with annotated hand sketches rather than jumping to 3D forced me to resolve functional problems first. The sketch phase caught issues (battery placement, touch control reach, camera positioning) that would have been much harder to fix later.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-label">What didn't work</span>
+          <h4>The sensor assumption</h4>
+          <p>The wristband sensor is presented as capable of reading posture — but a wrist sensor alone cannot reliably detect spine alignment or knee angle. Real posture analysis requires either a camera or a body-worn sensor network. This is a gap in the concept I glossed over.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-label">What didn't work</span>
+          <h4>User testing was absent</h4>
+          <p>This is a solo concept project with no user testing at any stage. The insights came from personal observation and secondary research, not from watching people actually use anything. Real validation would require prototyping the interaction with actual users in an exercise context.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:3rem;">If I continued this project</h3>
+      <p>
+        The next step would be replacing the wristband assumption with a more
+        technically honest sensor approach — likely a combination of computer
+        vision (camera in the glasses) and IMU sensors at key body points.
+        This would mean redesigning the hardware concept to include a small
+        camera in the glasses frame and possibly clip-on sensors for knees
+        and hips for the first version.
+      </p>
+      <p>
+        I'd also want to test the HUD information density with real users
+        during exercise. How much can you actually read when your heart
+        rate is at 140 BPM and you're mid-squat? The current design might
+        be showing too much, or the wrong things.
+      </p>
+      <p>
+        The most interesting next step technically is the WebXR experiment —
+        building it as a real test with body tracking using MediaPipe or
+        TensorFlow.js pose estimation, so the overlay actually responds
+        to the user's movement rather than simulating data.
+      </p>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>© 2025 Adithyan Rajesh Kumar</span>
+    <span>AD</span>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>

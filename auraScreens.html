@@ -1,0 +1,556 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;}
+.page{background:var(--color-background-secondary);padding:32px 20px;display:flex;flex-direction:column;gap:48px;align-items:center;}
+.section-label{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--color-text-tertiary);text-transform:uppercase;text-align:center;margin-bottom:-36px;}
+.phone{width:320px;background:#FDF8F4;border-radius:44px;overflow:hidden;border:8px solid #1a1a1a;position:relative;font-family:'DM Sans',sans-serif;}
+.phone-dark{background:#1A1030;}
+.di{width:90px;height:26px;background:#1a1a1a;border-radius:13px;margin:10px auto 0;display:block;}
+.screen-inner{padding:0 18px 24px;min-height:580px;}
+.screen-inner-dark{padding:0 18px 24px;min-height:580px;background:#1A1030;}
+
+/* Colors */
+:root{
+  --pu:#C9A8E2;--pe:#F4A89A;--bl:#F7C4B4;--mi:#A8E6C8;
+  --tx:#2D2D2D;--ts:#9A8FA0;--bg:#FDF8F4;--sf:#FFFFFF;
+  --bd:#EDE7F0;--lp:#F7F0FC;
+}
+
+/* Shared */
+.dm{font-family:'DM Serif Display',serif;font-style:italic;}
+.ds{font-family:'DM Sans',sans-serif;}
+.grad-btn{background:linear-gradient(135deg,#C9A8E2,#F4A89A);border:none;border-radius:28px;color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;padding:0;width:100%;height:52px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.nav-bar{height:64px;background:#fff;border-top:1px solid #EDE7F0;display:flex;align-items:center;justify-content:space-around;padding:0 8px;margin:0 -18px;position:relative;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#9A8FA0;cursor:pointer;}
+.nav-item.active{color:#C9A8E2;}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:#C9A8E2;}
+.card{background:#fff;border-radius:20px;padding:16px;}
+.pill-active{background:#C9A8E2;color:#fff;border-radius:20px;padding:7px 14px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;}
+.pill-inactive{background:#fff;color:#9A8FA0;border-radius:20px;padding:7px 14px;font-size:12px;border:1px solid #EDE7F0;display:inline-flex;align-items:center;}
+.tag-active{background:#F7F0FC;color:#C9A8E2;border:1px solid #C9A8E2;border-radius:16px;padding:6px 12px;font-size:11px;font-weight:500;display:inline-block;}
+.tag{background:#fff;color:#9A8FA0;border:1px solid #EDE7F0;border-radius:16px;padding:6px 12px;font-size:11px;display:inline-block;}
+
+/* Nav icons as SVG inline */
+.ni{width:20px;height:20px;display:block;}
+</style>
+
+<div class="page">
+
+<!-- LABEL 1 -->
+<div class="section-label">Screen 01 — Splash</div>
+
+<!-- SCREEN 1: SPLASH -->
+<div class="phone">
+  <div class="di"></div>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:580px;padding:0 18px;background:#FDF8F4;">
+    <div style="position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+      <div style="position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,226,0.35) 0%,rgba(244,168,154,0.12) 60%,transparent 80%);"></div>
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <path d="M32 8C20 8 12 17 12 27c0 6 3 11 8 14v6c0 1 1 2 2 2h3l2 4h10l2-4h3c1 0 2-1 2-2v-6c5-3 8-8 8-14C52 17 44 8 32 8z" stroke="#C9A8E2" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <path d="M26 27c0-3 3-6 6-6s6 3 6 6" stroke="#C9A8E2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M22 24c2-6 8-10 10-10" stroke="#C9A8E2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="dm" style="font-size:32px;color:#2D2D2D;letter-spacing:-0.5px;margin-bottom:8px;">Aura</div>
+    <div style="font-size:13px;color:#9A8FA0;letter-spacing:0.8px;">your daily calm companion</div>
+  </div>
+</div>
+
+<!-- LABEL 2 -->
+<div class="section-label">Screen 02 — Onboarding</div>
+
+<!-- SCREEN 2: ONBOARDING -->
+<div class="phone">
+  <div class="di"></div>
+  <div style="background:#FDF8F4;min-height:580px;display:flex;flex-direction:column;">
+    <div style="background:linear-gradient(180deg,#F7F0FC 0%,#FDF8F4 100%);height:290px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <svg width="260" height="240" viewBox="0 0 260 240" fill="none">
+        <!-- person sitting -->
+        <ellipse cx="130" cy="200" rx="50" ry="12" fill="#EDE7F0" opacity="0.5"/>
+        <circle cx="130" cy="100" r="22" fill="#F4A89A" opacity="0.8"/>
+        <path d="M108 130 Q105 160 100 175 Q120 185 130 185 Q140 185 160 175 Q155 160 152 130Z" fill="#C9A8E2" opacity="0.9"/>
+        <path d="M108 130 Q95 135 90 155" stroke="#C9A8E2" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M152 130 Q165 135 170 155" stroke="#C9A8E2" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M100 175 Q110 195 130 195 Q150 195 160 175" stroke="#9B7EC8" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <!-- closed eyes -->
+        <path d="M122 97 Q126 94 130 97" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M130 97 Q134 94 138 97" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- smile -->
+        <path d="M124 106 Q130 111 136 106" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- floating shapes -->
+        <circle cx="60" cy="80" r="8" fill="#A8E6C8" opacity="0.7"/>
+        <circle cx="200" cy="70" r="6" fill="#F4A89A" opacity="0.6"/>
+        <path d="M40 140 Q43 130 50 133 Q53 143 46 146 Q40 149 37 143 Z" fill="#C9A8E2" opacity="0.6"/>
+        <path d="M210 120 Q213 110 220 113 Q223 123 216 126 Q210 129 207 123 Z" fill="#F7C4B4" opacity="0.7"/>
+        <path d="M75 50 L77 44 L79 50 L85 50 L80 54 L82 60 L77 56 L72 60 L74 54 L69 50 Z" fill="#C9A8E2" opacity="0.4"/>
+        <path d="M185 150 L187 144 L189 150 L195 150 L190 154 L192 160 L187 156 L182 160 L184 154 L179 150 Z" fill="#F4A89A" opacity="0.4"/>
+      </svg>
+    </div>
+    <div style="padding:20px 18px 0;flex:1;display:flex;flex-direction:column;gap:12px;">
+      <div class="dm" style="font-size:28px;color:#2D2D2D;line-height:1.25;">it's okay not<br>to be okay.</div>
+      <div style="font-size:13px;color:#9A8FA0;line-height:1.7;">Aura is a calm space for your emotions — no pressure, no judgment, just you.</div>
+      <div style="flex:1;"></div>
+      <button class="grad-btn">Get Started</button>
+      <div style="text-align:center;font-size:12px;color:#9A8FA0;padding-bottom:4px;">Already have an account? <span style="color:#C9A8E2;text-decoration:underline;">Sign in</span></div>
+      <div style="display:flex;justify-content:center;gap:6px;padding-bottom:8px;">
+        <div style="width:22px;height:7px;border-radius:4px;background:#C9A8E2;"></div>
+        <div style="width:7px;height:7px;border-radius:50%;background:#D9D0DF;"></div>
+        <div style="width:7px;height:7px;border-radius:50%;background:#D9D0DF;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 3 -->
+<div class="section-label">Screen 03 — Sign Up</div>
+
+<!-- SCREEN 3: SIGN UP -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;">
+    <div style="font-size:13px;color:#9A8FA0;margin-bottom:4px;">← back</div>
+    <div class="dm" style="font-size:24px;color:#2D2D2D;margin-bottom:4px;margin-top:12px;">Create your account</div>
+    <div style="font-size:13px;color:#9A8FA0;margin-bottom:20px;">Let's set up your calm space.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <div style="background:#fff;border-radius:16px;border:1.5px solid #EDE7F0;height:50px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#C9C0CE;">Your name</div>
+      <div style="background:#fff;border-radius:16px;border:1.5px solid #EDE7F0;height:50px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#C9C0CE;">Email address</div>
+      <div style="background:#fff;border-radius:16px;border:1.5px solid #EDE7F0;height:50px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#C9C0CE;justify-content:space-between;"><span>Password</span><svg width="16" height="16" fill="none" stroke="#C9C0CE" stroke-width="1.5"><ellipse cx="8" cy="8" rx="5" ry="4"/><circle cx="8" cy="8" r="1.5" fill="#C9C0CE" stroke="none"/></svg></div>
+    </div>
+    <div style="background:#F7F0FC;border-radius:14px;padding:12px;display:flex;gap:8px;margin-bottom:16px;align-items:flex-start;">
+      <svg width="16" height="16" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M8 1L9.5 5.5H14.5L10.5 8.5L12 13L8 10L4 13L5.5 8.5L1.5 5.5H6.5Z" stroke="#C9A8E2" stroke-width="1.2" fill="none"/></svg>
+      <div style="font-size:11px;color:#9A8FA0;line-height:1.6;">We'll gently personalise your experience based on how you feel each day.</div>
+    </div>
+    <button class="grad-btn" style="margin-bottom:14px;">Create Account</button>
+    <div style="text-align:center;font-size:11px;color:#9A8FA0;margin-bottom:12px;">Or continue with</div>
+    <div style="display:flex;gap:10px;">
+      <div style="flex:1;background:#fff;border-radius:14px;border:1px solid #EDE7F0;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#2D2D2D;">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Google
+      </div>
+      <div style="flex:1;background:#fff;border-radius:14px;border:1px solid #EDE7F0;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#2D2D2D;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#2D2D2D"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Apple
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 4 -->
+<div class="section-label">Screen 04 — Home Dashboard</div>
+
+<!-- SCREEN 4: HOME -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;">
+    <!-- header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div>
+        <div style="font-size:12px;color:#9A8FA0;">Good evening,</div>
+        <div class="dm" style="font-size:20px;color:#2D2D2D;">Adithyan</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="background:#FFF0F5;border-radius:12px;padding:4px 10px;display:flex;align-items:center;gap:5px;">
+          <div style="width:7px;height:7px;border-radius:50%;background:#F4A89A;"></div>
+          <span style="font-size:10px;color:#F4A89A;font-weight:500;">Tracked</span>
+        </div>
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;">AR</div>
+      </div>
+    </div>
+    <!-- mood card -->
+    <div class="card" style="margin-bottom:14px;">
+      <div style="font-size:11px;color:#9A8FA0;margin-bottom:12px;">How are you feeling?</div>
+      <div style="display:flex;justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#FDF8F4;border-radius:14px;padding:10px 8px;width:60px;">
+          <span style="font-size:20px;">☀️</span>
+          <span style="font-size:10px;color:#9A8FA0;">Happy</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#F7F0FC;border-radius:14px;padding:10px 8px;width:60px;border:1.5px solid #C9A8E2;">
+          <span style="font-size:20px;">🌙</span>
+          <span style="font-size:10px;color:#C9A8E2;font-weight:600;">Calm</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#FDF8F4;border-radius:14px;padding:10px 8px;width:60px;">
+          <span style="font-size:20px;">🍃</span>
+          <span style="font-size:10px;color:#9A8FA0;">Relax</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;background:#FDF8F4;border-radius:14px;padding:10px 8px;width:60px;">
+          <span style="font-size:20px;">⚡</span>
+          <span style="font-size:10px;color:#9A8FA0;">Focus</span>
+        </div>
+      </div>
+    </div>
+    <!-- today for you label -->
+    <div style="font-size:10px;color:#9A8FA0;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;">TODAY FOR YOU</div>
+    <!-- feature cards row -->
+    <div style="display:flex;gap:10px;margin-bottom:14px;overflow:hidden;">
+      <div style="min-width:180px;height:120px;border-radius:18px;background:linear-gradient(135deg,#C9A8E2,#9B7EC8);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="background:rgba(255,255,255,0.2);border-radius:10px;padding:3px 8px;display:inline-block;font-size:9px;color:#fff;font-weight:600;letter-spacing:1px;">MEDITATION</div>
+        <div>
+          <div class="dm" style="font-size:15px;color:#fff;">Morning Breathing</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.7);">8 min · Beginner</div>
+        </div>
+        <div style="align-self:flex-end;width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,1 9,5 3,9" fill="#C9A8E2"/></svg>
+        </div>
+      </div>
+      <div style="min-width:180px;height:120px;border-radius:18px;background:linear-gradient(135deg,#F4A89A,#E07B6A);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="background:rgba(255,255,255,0.2);border-radius:10px;padding:3px 8px;display:inline-block;font-size:9px;color:#fff;font-weight:600;letter-spacing:1px;">SOUND</div>
+        <div>
+          <div class="dm" style="font-size:15px;color:#fff;">Rain on Glass</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.7);">12 min · Ambient</div>
+        </div>
+        <div style="align-self:flex-end;width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,1 9,5 3,9" fill="#E07B6A"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- streak -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+          <span style="font-size:18px;">🔥</span>
+          <span style="font-size:14px;font-weight:600;color:#2D2D2D;">7 day streak</span>
+        </div>
+        <div style="font-size:11px;color:#9A8FA0;">Keep it going!</div>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #C9A8E2;"></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-item active"><svg class="ni" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span><div class="nav-dot"></div></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Journal</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 5 -->
+<div class="section-label">Screen 05 — Mood Check-in</div>
+
+<!-- SCREEN 5: MOOD CHECK-IN -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;">
+    <div style="font-size:13px;color:#9A8FA0;margin-bottom:20px;">← back</div>
+    <div class="dm" style="font-size:24px;color:#2D2D2D;text-align:center;line-height:1.3;margin-bottom:6px;">How are you feeling<br>right now?</div>
+    <div style="text-align:center;font-size:13px;color:#9A8FA0;margin-bottom:28px;">No right or wrong answers.</div>
+    <!-- blob -->
+    <div style="display:flex;justify-content:center;margin-bottom:24px;">
+      <div style="width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,226,0.45) 0%,rgba(201,168,226,0.1) 60%,transparent 80%);display:flex;align-items:center;justify-content:center;">
+        <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
+          <path d="M25 30 Q28 26 33 29" stroke="#7B5EA7" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M37 29 Q42 26 45 30" stroke="#7B5EA7" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M27 42 Q35 48 43 42" stroke="#7B5EA7" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <!-- mood pills -->
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap;">
+      <div class="pill-inactive">Happy</div>
+      <div class="pill-active">Calm</div>
+      <div class="pill-inactive">Relax</div>
+      <div class="pill-inactive">Focus</div>
+    </div>
+    <!-- contributing -->
+    <div style="font-size:11px;color:#9A8FA0;font-weight:600;letter-spacing:1px;margin-bottom:10px;">WHAT'S CONTRIBUTING?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;">
+      <div class="tag">Work</div>
+      <div class="tag">Family</div>
+      <div class="tag-active">Sleep</div>
+      <div class="tag">Body</div>
+      <div class="tag">Relationships</div>
+      <div class="tag">Weather</div>
+    </div>
+    <button class="grad-btn">Save my mood</button>
+  </div>
+</div>
+
+<!-- LABEL 6 -->
+<div class="section-label">Screen 06 — Meditation Player</div>
+
+<!-- SCREEN 6: MEDITATION PLAYER (dark) -->
+<div class="phone phone-dark">
+  <div class="di"></div>
+  <div class="screen-inner-dark">
+    <div style="padding-top:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+      <span style="color:rgba(255,255,255,0.4);font-size:13px;">←</span>
+      <span style="color:#fff;font-size:13px;font-weight:500;">Morning Breathing</span>
+      <span style="color:rgba(255,255,255,0.4);font-size:16px;">···</span>
+    </div>
+    <!-- breathing circle -->
+    <div style="display:flex;justify-content:center;margin-bottom:28px;">
+      <div style="position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;">
+        <svg width="180" height="180" viewBox="0 0 180 180" style="position:absolute;">
+          <circle cx="90" cy="90" r="84" stroke="rgba(201,168,226,0.12)" stroke-width="1.5" fill="none"/>
+          <circle cx="90" cy="90" r="70" stroke="rgba(201,168,226,0.25)" stroke-width="1.5" fill="none"/>
+          <circle cx="90" cy="90" r="56" stroke="rgba(201,168,226,0.5)" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div style="width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#C9A8E2,#9B7EC8);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;">
+          <div class="dm" style="font-size:13px;color:#fff;">Breathe in</div>
+          <div style="font-size:16px;color:rgba(255,255,255,0.6);font-weight:300;">4s</div>
+        </div>
+      </div>
+    </div>
+    <!-- info -->
+    <div style="text-align:center;margin-bottom:20px;">
+      <div class="dm" style="font-size:20px;color:#fff;margin-bottom:4px;">Morning Breathing</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);">8 min · Breathwork · Beginner</div>
+    </div>
+    <!-- progress -->
+    <div style="margin:0 16px 20px;">
+      <div style="background:rgba(255,255,255,0.12);border-radius:2px;height:3px;margin-bottom:6px;">
+        <div style="width:35%;height:100%;background:linear-gradient(90deg,#C9A8E2,#F4A89A);border-radius:2px;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.35);">
+        <span>2:48</span><span>8:00</span>
+      </div>
+    </div>
+    <!-- controls -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:32px;margin-bottom:20px;">
+      <svg width="28" height="28" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+      <div style="width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" fill="#2D1B4E" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </div>
+      <svg width="28" height="28" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-3.5"/></svg>
+    </div>
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;">
+      <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span style="font-size:11px;color:rgba(255,255,255,0.4);">Forest Rain</span>
+      <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 7 -->
+<div class="section-label">Screen 07 — Calming Sounds</div>
+
+<!-- SCREEN 7: SOUNDS -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;">
+    <div class="dm" style="font-size:22px;color:#2D2D2D;margin-bottom:2px;">Calming Sounds</div>
+    <div style="font-size:12px;color:#9A8FA0;margin-bottom:14px;">Find your quiet.</div>
+    <!-- filters -->
+    <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;">
+      <div class="pill-active" style="font-size:11px;padding:5px 12px;">All</div>
+      <div class="pill-inactive" style="font-size:11px;padding:5px 12px;">Rain</div>
+      <div class="pill-inactive" style="font-size:11px;padding:5px 12px;">Forest</div>
+      <div class="pill-inactive" style="font-size:11px;padding:5px 12px;">Ocean</div>
+    </div>
+    <!-- now playing -->
+    <div style="background:linear-gradient(135deg,#C9A8E2,#9B7EC8);border-radius:18px;padding:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.6);font-weight:600;letter-spacing:1.5px;margin-bottom:4px;">NOW PLAYING</div>
+        <div class="dm" style="font-size:17px;color:#fff;">Rain on Glass</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.6);">12 min · Ambient</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div style="display:flex;gap:2px;align-items:flex-end;height:20px;">
+          <div style="width:4px;height:12px;background:#fff;border-radius:2px;opacity:0.9;"></div>
+          <div style="width:4px;height:20px;background:#fff;border-radius:2px;opacity:0.9;"></div>
+          <div style="width:4px;height:8px;background:#fff;border-radius:2px;opacity:0.9;"></div>
+          <div style="width:4px;height:16px;background:#fff;border-radius:2px;opacity:0.9;"></div>
+        </div>
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;">
+          <svg width="12" height="12" fill="#fff" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+      </div>
+    </div>
+    <!-- sound list -->
+    <div style="font-size:10px;color:#9A8FA0;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;">ALL SOUNDS</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#A8E6C8,#68C99A);flex-shrink:0;"></div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Forest Morning</div><div style="font-size:11px;color:#9A8FA0;">15 min · Nature</div></div>
+        <div style="width:32px;height:32px;border-radius:50%;border:1.5px solid #EDE7F0;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,1 9,5 3,9" fill="#C9A8E2"/></svg></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#89CFF0,#4A90D9);flex-shrink:0;"></div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Ocean Waves</div><div style="font-size:11px;color:#9A8FA0;">20 min · Water</div></div>
+        <div style="width:32px;height:32px;border-radius:50%;border:1.5px solid #EDE7F0;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,1 9,5 3,9" fill="#C9A8E2"/></svg></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#F4D89A,#E8A84A);flex-shrink:0;"></div>
+        <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Tibetan Bowls</div><div style="font-size:11px;color:#9A8FA0;">10 min · Meditation</div></div>
+        <div style="width:32px;height:32px;border-radius:50%;border:1.5px solid #EDE7F0;display:flex;align-items:center;justify-content:center;"><svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,1 9,5 3,9" fill="#C9A8E2"/></svg></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="nav-item active"><svg class="ni" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span><div class="nav-dot"></div></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Journal</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 8 -->
+<div class="section-label">Screen 08 — Group Sessions</div>
+
+<!-- SCREEN 8: GROUP SESSIONS -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;">
+    <div class="dm" style="font-size:22px;color:#2D2D2D;margin-bottom:2px;">Group Sessions</div>
+    <div style="font-size:12px;color:#9A8FA0;margin-bottom:14px;">Safe spaces with people who get it.</div>
+    <!-- live card -->
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#F4A89A;"></div>
+        <span style="font-size:10px;color:#F4A89A;font-weight:700;letter-spacing:1.5px;">LIVE IN 12 MIN</span>
+      </div>
+      <div class="dm" style="font-size:18px;color:#2D2D2D;margin-bottom:4px;">Anxiety &amp; Overthinking</div>
+      <div style="font-size:12px;color:#9A8FA0;margin-bottom:12px;">Hosted by Dr. Priya M. · 45 min</div>
+      <div style="display:flex;align-items:center;gap:4px;margin-bottom:14px;">
+        <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#9B7EC8);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:600;border:2px solid #FDF8F4;">AS</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#F4A89A,#E07B6A);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:600;border:2px solid #FDF8F4;margin-left:-6px;">KR</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#A8E6C8,#68C99A);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:600;border:2px solid #FDF8F4;margin-left:-6px;">MN</div>
+        <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#F7C4B4,#F4A89A);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:600;border:2px solid #FDF8F4;margin-left:-6px;">PL</div>
+        <span style="font-size:11px;color:#9A8FA0;margin-left:4px;">+18 joining</span>
+      </div>
+      <button class="grad-btn" style="height:44px;font-size:14px;">Join Session</button>
+    </div>
+    <!-- upcoming -->
+    <div style="font-size:10px;color:#9A8FA0;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;">UPCOMING THIS WEEK</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:0;border-left:4px solid #C9A8E2;">
+        <div style="flex:1;padding-left:10px;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Grief &amp; Loss</div><div style="font-size:11px;color:#9A8FA0;">Dr. Ananya S. · Tomorrow 6PM</div></div>
+        <div style="border:1.5px solid #C9A8E2;border-radius:14px;padding:4px 10px;font-size:11px;color:#C9A8E2;white-space:nowrap;">Remind me</div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:0;border-left:4px solid #F4A89A;">
+        <div style="flex:1;padding-left:10px;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Self-Esteem</div><div style="font-size:11px;color:#9A8FA0;">Dr. Rahul M. · Wed 7PM</div></div>
+        <div style="border:1.5px solid #C9A8E2;border-radius:14px;padding:4px 10px;font-size:11px;color:#C9A8E2;white-space:nowrap;">Remind me</div>
+      </div>
+      <div style="background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:0;border-left:4px solid #A8E6C8;">
+        <div style="flex:1;padding-left:10px;"><div style="font-size:13px;font-weight:500;color:#2D2D2D;">Sleep Struggles</div><div style="font-size:11px;color:#9A8FA0;">Dr. Leena K. · Fri 8PM</div></div>
+        <div style="border:1.5px solid #C9A8E2;border-radius:14px;padding:4px 10px;font-size:11px;color:#C9A8E2;white-space:nowrap;">Remind me</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 9 -->
+<div class="section-label">Screen 09 — Journal Entry</div>
+
+<!-- SCREEN 9: JOURNAL -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding-top:14px;position:relative;">
+    <!-- top bar -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <span style="font-size:13px;color:#9A8FA0;">←</span>
+      <span style="font-size:12px;color:#9A8FA0;">Monday, 23 March</span>
+      <span style="font-size:13px;color:#C9A8E2;font-weight:600;">Save</span>
+    </div>
+    <!-- mood tag -->
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;">
+      <div style="background:#F7F0FC;border-radius:14px;padding:5px 12px;display:flex;align-items:center;gap:5px;">
+        <span style="font-size:12px;">🌙</span>
+        <span style="font-size:11px;color:#C9A8E2;font-weight:500;">Calm</span>
+      </div>
+      <span style="color:#D0C8D8;font-size:14px;">·</span>
+      <span style="font-size:11px;color:#9A8FA0;">Evening entry</span>
+    </div>
+    <!-- title -->
+    <div class="dm" style="font-size:22px;color:#D0C8D8;margin-bottom:12px;">Give this entry a title...</div>
+    <div style="height:1px;background:#EDE7F0;margin:0 -18px;margin-bottom:16px;"></div>
+    <!-- body -->
+    <div style="font-size:14px;color:#D0C8D8;line-height:1.8;margin-bottom:24px;">What's on your mind? Write freely — this is just for you.</div>
+    <!-- floating toolbar -->
+    <div style="position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;padding:10px 20px;display:flex;gap:20px;align-items:center;box-shadow:0 4px 20px rgba(201,168,226,0.2);">
+      <svg width="16" height="16" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+      <svg width="16" height="16" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+        <svg width="16" height="16" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <div style="width:4px;height:4px;border-radius:50%;background:#C9A8E2;"></div>
+      </div>
+      <svg width="16" height="16" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <svg width="16" height="16" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </div>
+    <div class="nav-bar" style="position:absolute;bottom:0;left:0;right:0;margin:0;">
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span></div>
+      <div class="nav-item active"><svg class="ni" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Journal</span><div class="nav-dot"></div></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LABEL 10 -->
+<div class="section-label">Screen 10 — Profile & Streaks</div>
+
+<!-- SCREEN 10: PROFILE -->
+<div class="phone">
+  <div class="di"></div>
+  <div class="screen-inner" style="background:#FDF8F4;padding:0;overflow:hidden;">
+    <!-- header -->
+    <div style="background:linear-gradient(180deg,rgba(201,168,226,0.18) 0%,transparent 100%);padding:18px 18px 20px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#C9A8E2,#F4A89A);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;border:3px solid #FDF8F4;">
+        <span style="font-size:20px;font-weight:600;color:#fff;">AR</span>
+      </div>
+      <div class="dm" style="font-size:20px;color:#2D2D2D;">Adithyan</div>
+      <div style="font-size:11px;color:#9A8FA0;margin-top:2px;">Member since March 2025</div>
+    </div>
+    <div style="padding:0 18px 18px;">
+      <!-- stats -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;">
+        <div style="flex:1;background:#fff;border-radius:16px;padding:12px;text-align:center;">
+          <div class="dm" style="font-size:22px;color:#C9A8E2;">7</div>
+          <div style="font-size:10px;color:#9A8FA0;">Day Streak</div>
+        </div>
+        <div style="flex:1;background:#fff;border-radius:16px;padding:12px;text-align:center;">
+          <div class="dm" style="font-size:22px;color:#F4A89A;">12</div>
+          <div style="font-size:10px;color:#9A8FA0;">Sessions</div>
+        </div>
+        <div style="flex:1;background:#fff;border-radius:16px;padding:12px;text-align:center;">
+          <div class="dm" style="font-size:22px;color:#A8E6C8;">4.2h</div>
+          <div style="font-size:10px;color:#9A8FA0;">Mindful time</div>
+        </div>
+      </div>
+      <!-- badges -->
+      <div style="font-size:10px;color:#9A8FA0;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;">YOUR BADGES</div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;overflow:hidden;">
+        <div style="min-width:66px;background:#fff;border-radius:14px;padding:10px 8px;text-align:center;">
+          <div style="font-size:22px;margin-bottom:4px;">🔥</div>
+          <div style="font-size:9px;color:#9A8FA0;">7-Day Streak</div>
+        </div>
+        <div style="min-width:66px;background:#fff;border-radius:14px;padding:10px 8px;text-align:center;">
+          <div style="font-size:22px;margin-bottom:4px;">🌙</div>
+          <div style="font-size:9px;color:#9A8FA0;">Night Owl</div>
+        </div>
+        <div style="min-width:66px;background:#fff;border-radius:14px;padding:10px 8px;text-align:center;opacity:0.4;">
+          <div style="font-size:22px;margin-bottom:4px;">🍃</div>
+          <div style="font-size:9px;color:#9A8FA0;">Mindful</div>
+        </div>
+        <div style="min-width:66px;background:#fff;border-radius:14px;padding:10px 8px;text-align:center;opacity:0.4;">
+          <div style="font-size:22px;margin-bottom:4px;">⭐</div>
+          <div style="font-size:9px;color:#9A8FA0;">Early Bird</div>
+        </div>
+      </div>
+      <!-- settings -->
+      <div style="font-size:10px;color:#9A8FA0;font-weight:600;letter-spacing:1.5px;margin-bottom:10px;">SETTINGS</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;"><svg width="16" height="16" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span style="font-size:13px;color:#2D2D2D;">Notifications</span></div><span style="color:#D0C8D8;font-size:16px;">›</span></div>
+        <div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;"><svg width="16" height="16" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="font-size:13px;color:#2D2D2D;">Reminder Times</span></div><span style="color:#D0C8D8;font-size:16px;">›</span></div>
+        <div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;"><svg width="16" height="16" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span style="font-size:13px;color:#2D2D2D;">Privacy</span></div><span style="color:#D0C8D8;font-size:16px;">›</span></div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span></div>
+      <div class="nav-item"><svg class="ni" fill="none" stroke="#9A8FA0" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-6"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Journal</span></div>
+      <div class="nav-item active"><svg class="ni" fill="none" stroke="#C9A8E2" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span><div class="nav-dot"></div></div>
+    </div>
+  </div>
+</div>
+
+</div>

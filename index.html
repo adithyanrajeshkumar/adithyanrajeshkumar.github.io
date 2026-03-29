@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithyan R — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">AD</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Designer & Creative Technologist</p>
+      <h1 class="hero-name">Adithyan<br /><em>Rajesh Kumar</em></h1>
+      <p class="hero-desc">
+        Crafting experiences across AR / VR, UI/UX,<br />
+        3D, photography and illustration.
+      </p>
+      <a href="#work" class="hero-cta">View Work <span class="arrow">↓</span></a>
+    </div>
+    <div class="hero-scroll-hint">scroll</div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-header">
+      <span class="label">Selected Work</span>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- 1. FormAura -->
+      <article class="project-card" data-index="01">
+        <a href="formAura.html" class="card-inner">
+          <div class="card-media" style="background:#080808;">
+            <img src="assets/formAura/cover.svg" alt="FormAura AR fitness system cover" loading="lazy" style="object-fit:contain;" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">01</span>
+            <div>
+              <h2 class="card-title">FormAura</h2>
+              <p class="card-tags">AR Concept · Product Design · UX</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 2. AR Glasses for Designers -->
+      <article class="project-card" data-index="02">
+        <a href="arGlasses.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/arGlasses/glasses-3d.png" alt="AR glasses 3D render" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">02</span>
+            <div>
+              <h2 class="card-title">Lens for Creatives</h2>
+              <p class="card-tags">AR Concept · 3D Design · Interaction</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 3. Aura Wellness App -->
+      <article class="project-card" data-index="03">
+        <a href="auraWellness.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/wellness/home-screen.png" alt="Aura wellness app screens" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">03</span>
+            <div>
+              <h2 class="card-title">Aura — Wellness App</h2>
+              <p class="card-tags">UI/UX · Figma · Product Design · 2025</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 4. Mega Thew Branding -->
+      <article class="project-card" data-index="04">
+        <a href="megaThew.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/megaThew/brand-hero.png" alt="Mega Thew brand identity" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">04</span>
+            <div>
+              <h2 class="card-title">Mega Thew</h2>
+              <p class="card-tags">Brand Identity · Packaging · Visual Design · 2024</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 5. VR Escape Storyboard -->
+      <article class="project-card" data-index="05">
+        <a href="vrEscape.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/vrEscape/overload.jpg" alt="VR Escape storyboard sketch" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">05</span>
+            <div>
+              <h2 class="card-title">VR Escape</h2>
+              <p class="card-tags">Storyboard · Illustration · Narrative</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 6. 3D Models -->
+      <article class="project-card" data-index="06">
+        <a href="models3d.html" class="card-inner">
+          <div class="card-media model-card-media">
+            <canvas id="heroCanvas" aria-label="3D model preview"></canvas>
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">06</span>
+            <div>
+              <h2 class="card-title">3D Explorations</h2>
+              <p class="card-tags">3D Modelling · Blender · Real-time · 2024–2025</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 7. Photography -->
+      <article class="project-card wide" data-index="07">
+        <a href="photography.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/photography/theyyam1.jpg" alt="Theyyam fire ritual Kerala" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">07</span>
+            <div>
+              <h2 class="card-title">Through the Lens</h2>
+              <p class="card-tags">Photography · Drone · Documentary</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 8. Illustrations -->
+      <article class="project-card" data-index="08">
+        <a href="illustrations.html" class="card-inner">
+          <div class="card-media">
+            <img src="assets/illustrations/portrait.png" alt="Digital portrait illustration" loading="lazy" />
+            <div class="card-overlay">
+              <span>View Project →</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-num">08</span>
+            <div>
+              <h2 class="card-title">Illustrations</h2>
+              <p class="card-tags">Digital Art · Character · Editorial</p>
+            </div>
+          </div>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="assets/adithyan.jpg" alt="Adithyan with Sony camera" />
+      </div>
+      <div class="about-text">
+        <span class="label">About</span>
+        <h2>Design is how I<br /><em>make sense of the world.</em></h2>
+        <p>
+          I'm Adithyan — a designer and visual storyteller drawn to the edges
+          where technology meets human experience. My practice spans
+          augmented and virtual reality concepts, UI/UX, 3D modelling,
+          photography, and illustration.
+        </p>
+        <p>
+          I believe in learning by making — each project here began with
+          curiosity and evolved through iteration. From documenting Kerala's
+          Theyyam rituals through a lens to designing holographic fitness
+          systems, I'm interested in the full spectrum of how people see,
+          feel, and interact with the world.
+        </p>
+        <div class="skills-row">
+          <span>AR / VR</span>
+          <span>UI/UX</span>
+          <span>3D</span>
+          <span>Figma</span>
+          <span>Blender</span>
+          <span>Photography</span>
+          <span>Illustration</span>
+          <span>Branding</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <span class="label">Get in touch</span>
+      <h2>Let's build something<br /><em>interesting.</em></h2>
+      <a href="mailto:adithyansr8443@gmail.com" class="contact-email">adithyansr8443@gmail.com</a>
+      <div class="contact-links">
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Adithyan Rajesh Kumar</span>
+    <span>AD</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

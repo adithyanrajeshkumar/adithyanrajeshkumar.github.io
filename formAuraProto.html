@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormAura — AR Fitness System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --cyan:#00E5FF;
+    --cyan-dim:rgba(0,229,255,0.08);
+    --cyan-mid:rgba(0,229,255,0.15);
+    --bg:#080808;
+    --surface:#111;
+    --surface2:#161616;
+    --border:#1e1e1e;
+    --text:#fff;
+    --muted:#666;
+    --dim:#333;
+    --red:#FF4444;
+    --green:#A8E6CF;
+  }
+
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:'Syne',sans-serif;}
+
+  /* BG grid */
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+    background-size:48px 48px;pointer-events:none;z-index:0;
+  }
+
+  /* Stage */
+  .stage{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;
+  }
+
+  /* Phone shell */
+  .phone-wrap{
+    position:relative;z-index:2;
+    filter:drop-shadow(0 40px 80px rgba(0,229,255,0.12)) drop-shadow(0 0 1px rgba(0,229,255,0.3));
+  }
+
+  .phone{
+    width:340px;height:736px;
+    background:#0A0A0A;
+    border-radius:52px;
+    border:9px solid #1a1a1a;
+    overflow:hidden;
+    position:relative;
+  }
+
+  .phone::before{
+    content:'';position:absolute;inset:0;
+    border-radius:44px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.03) 0%,transparent 50%);
+    pointer-events:none;z-index:100;
+  }
+
+  .di{
+    width:96px;height:28px;background:#111;
+    border-radius:14px;margin:11px auto 0;
+    display:block;position:relative;z-index:10;
+  }
+
+  /* Screens */
+  .screen{
+    position:absolute;inset:0;
+    background:#0A0A0A;
+    display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;
+    transition:opacity 0s;
+    font-family:'Syne',sans-serif;
+  }
+
+  .screen.active{opacity:1;pointer-events:all;}
+  .screen.enter{animation:screenIn 0.45s cubic-bezier(0.22,1,0.36,1) forwards;}
+  .screen.exit{animation:screenOut 0.35s cubic-bezier(0.4,0,1,1) forwards;}
+
+  @keyframes screenIn{
+    from{opacity:0;transform:translateX(40px);}
+    to{opacity:1;transform:translateX(0);}
+  }
+  @keyframes screenOut{
+    from{opacity:1;transform:translateX(0);}
+    to{opacity:0;transform:translateX(-30px);}
+  }
+
+  /* Nav */
+  .s-nav{
+    height:68px;background:#0D0D0D;border-top:1px solid #1A1A1A;
+    display:flex;align-items:center;justify-content:space-around;
+    padding:0 8px;margin-top:auto;flex-shrink:0;
+  }
+
+  .ni{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#444;font-family:'Syne',sans-serif;font-weight:600;}
+  .ni.a{color:var(--cyan);}
+  .ni svg{width:18px;height:18px;}
+  .ndot{width:4px;height:4px;border-radius:50%;background:var(--cyan);}
+
+  /* Shared components */
+  .si{padding:0 18px 0;flex:1;display:flex;flex-direction:column;overflow:hidden;}
+  .card{background:#141414;border-radius:14px;padding:13px;}
+  .pill{background:rgba(0,229,255,0.08);color:var(--cyan);border:1px solid rgba(0,229,255,0.15);border-radius:6px;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:1px;display:inline-block;}
+  .cyan-btn{background:var(--cyan);border:none;border-radius:26px;color:#0A0A0A;font-size:14px;font-weight:800;width:100%;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;letter-spacing:0.5px;flex-shrink:0;}
+
+  /* Side info panel */
+  .info{
+    position:fixed;right:0;top:0;bottom:0;width:300px;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:48px 40px;z-index:3;
+    border-left:1px solid var(--border);
+    background:rgba(8,8,8,0.8);
+    backdrop-filter:blur(20px);
+  }
+
+  .info-tag{
+    font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:20px;
+    display:flex;align-items:center;gap:8px;
+  }
+
+  .info-tag::before{content:'';width:20px;height:1px;background:var(--cyan);}
+
+  .screen-counter{
+    font-size:72px;font-weight:800;color:var(--border);
+    line-height:1;margin-bottom:4px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .screen-total{font-size:13px;color:var(--dim);margin-bottom:28px;font-family:'JetBrains Mono',monospace;}
+
+  .info-title{font-size:22px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:10px;}
+  .info-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:32px;}
+
+  .nav-btns{display:flex;flex-direction:column;gap:10px;}
+
+  .btn-next{
+    background:var(--cyan);color:#0A0A0A;border:none;
+    border-radius:12px;padding:14px 20px;
+    font-size:13px;font-weight:800;cursor:pointer;
+    font-family:'Syne',sans-serif;letter-spacing:0.5px;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:transform 0.15s,opacity 0.15s;
+  }
+
+  .btn-next:hover{transform:translateY(-1px);}
+  .btn-next:active{transform:scale(0.98);}
+
+  .btn-prev{
+    background:transparent;color:var(--muted);border:1px solid var(--border);
+    border-radius:12px;padding:14px 20px;
+    font-size:13px;font-weight:700;cursor:pointer;
+    font-family:'Syne',sans-serif;
+    display:flex;align-items:center;justify-content:space-between;
+    transition:all 0.15s;
+  }
+
+  .btn-prev:hover{border-color:var(--dim);color:#888;}
+  .btn-prev:disabled{opacity:0.2;cursor:not-allowed;}
+
+  .progress-dots{
+    display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;
+  }
+
+  .pdot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--border);transition:all 0.3s;cursor:pointer;
+  }
+
+  .pdot.done{background:rgba(0,229,255,0.4);}
+  .pdot.current{background:var(--cyan);width:20px;border-radius:3px;}
+
+  /* Left brand */
+  .brand{
+    position:fixed;left:40px;top:40px;z-index:3;
+    display:flex;align-items:center;gap:12px;
+  }
+
+  .brand-icon{
+    width:36px;height:36px;border-radius:10px;
+    background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .brand-name{font-size:14px;font-weight:800;color:var(--text);letter-spacing:2px;text-transform:uppercase;}
+  .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1px;}
+
+  .hint{
+    position:fixed;left:40px;bottom:40px;z-index:3;
+    font-size:11px;color:var(--dim);font-family:'JetBrains Mono',monospace;
+    display:flex;align-items:center;gap:8px;
+  }
+
+  .key{
+    background:var(--border);border-radius:4px;padding:3px 8px;
+    font-size:10px;color:var(--muted);border:1px solid #2a2a2a;
+  }
+
+  /* ========== SCREEN SPECIFIC STYLES ========== */
+
+  /* S1 Splash */
+  .s1-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+  .s1-rings{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
+  .s1-rings::before,.s1-rings::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(0,229,255,0.15);}
+  .s1-rings::before{width:160px;height:160px;}
+  .s1-rings::after{width:120px;height:120px;border-color:rgba(0,229,255,0.3);}
+  .s1-glow{position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(0,229,255,0.08);}
+
+  /* S2 Onboarding */
+  .s2-scene{height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;}
+
+  /* S6 Active - rep ring */
+  .rep-ring{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+
+  /* S7 Posture alert overlay */
+  .overlay-bg{
+    position:absolute;inset:0;background:rgba(10,10,10,0.88);
+    display:flex;align-items:center;justify-content:center;padding:16px;
+    z-index:50;
+  }
+
+  .modal{background:#141414;border-radius:20px;padding:22px;width:100%;}
+</style>
+</head>
+<body>
+
+<!-- Brand -->
+<div class="brand">
+  <div class="brand-icon">
+    <svg width="18" height="14" viewBox="0 0 36 26" fill="none">
+      <rect x="1" y="5" width="34" height="16" rx="8" stroke="#00E5FF" stroke-width="1.5"/>
+      <circle cx="18" cy="13" r="3.5" fill="#00E5FF" opacity="0.9"/>
+    </svg>
+  </div>
+  <div>
+    <div class="brand-name">FormAura</div>
+    <div class="brand-sub">AR Fitness System</div>
+  </div>
+</div>
+
+<!-- Hint -->
+<div class="hint">
+  <span class="key">→</span> next screen &nbsp;·&nbsp; <span class="key">←</span> previous
+</div>
+
+<!-- Stage -->
+<div class="stage">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="di"></div>
+
+      <!-- S1: SPLASH -->
+      <div class="screen active" id="s1">
+        <div class="s1-inner">
+          <div class="s1-rings" style="margin-bottom:28px;">
+            <div class="s1-glow"></div>
+            <svg width="64" height="48" viewBox="0 0 64 48" fill="none">
+              <rect x="1" y="8" width="62" height="30" rx="15" stroke="#00E5FF" stroke-width="2"/>
+              <rect x="10" y="16" width="44" height="14" rx="7" fill="rgba(0,229,255,0.1)" stroke="rgba(0,229,255,0.35)" stroke-width="1.2"/>
+              <circle cx="32" cy="23" r="5.5" fill="#00E5FF" opacity="0.85"/>
+              <rect x="22" y="38" width="20" height="8" rx="4" fill="#00E5FF" opacity="0.5"/>
+              <circle cx="32" cy="45" r="1.5" fill="#00E5FF" opacity="0.7"/>
+            </svg>
+          </div>
+          <div style="font-size:24px;font-weight:800;color:#fff;letter-spacing:4px;text-transform:uppercase;margin-bottom:8px;">FormAura</div>
+          <div style="font-size:11px;color:#333;letter-spacing:2.5px;text-transform:uppercase;font-family:'JetBrains Mono',monospace;">AR Fitness System</div>
+        </div>
+      </div>
+
+      <!-- S2: ONBOARDING -->
+      <div class="screen" id="s2">
+        <div class="s2-scene">
+          <svg width="300" height="240" viewBox="0 0 300 240" fill="none">
+            <ellipse cx="150" cy="225" rx="65" ry="10" fill="#111"/>
+            <circle cx="150" cy="85" r="21" fill="#1a1a1a" stroke="#00E5FF" stroke-width="1.5"/>
+            <path d="M129 110 Q127 143 124 157 Q138 167 150 167 Q162 167 176 157 Q173 143 171 110Z" fill="#141414" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+            <path d="M129 110 Q113 116 109 146" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M171 110 Q187 116 191 146" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M124 157 Q135 178 150 178 Q165 178 176 157" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M124 180 Q136 208 150 208 Q164 208 176 180" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+            <path d="M141 83 Q145 80 150 83" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M150 83 Q155 80 159 83" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="74" y="55" width="60" height="38" rx="8" fill="#141414" stroke="#00E5FF" stroke-width="1.5"/>
+            <rect x="78" y="59" width="52" height="30" rx="5" fill="rgba(0,229,255,0.06)"/>
+            <line x1="82" y1="67" x2="126" y2="67" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+            <line x1="82" y1="74" x2="118" y2="74" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+            <line x1="82" y1="81" x2="122" y2="81" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+            <line x1="134" y1="74" x2="200" y2="45" stroke="rgba(0,229,255,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+            <rect x="196" y="18" width="60" height="40" rx="7" fill="#141414" stroke="rgba(0,229,255,0.3)" stroke-width="1"/>
+            <text x="200" y="31" fill="#00E5FF" font-size="7.5" font-family="monospace" font-weight="700">POSTURE</text>
+            <text x="200" y="42" fill="#00E5FF" font-size="10" font-family="monospace" font-weight="800">GOOD</text>
+            <text x="200" y="53" fill="#444" font-size="7.5" font-family="monospace">♥ 134 BPM</text>
+          </svg>
+        </div>
+        <div class="si" style="padding-top:0;">
+          <div style="font-size:26px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:10px;">Meet your<br><span style="color:var(--cyan)">AR coach.</span></div>
+          <div style="font-size:12px;color:#666;line-height:1.75;margin-bottom:20px;">FormAura projects a life-size holographic trainer right in front of you — correcting form, counting reps, adapting in real time.</div>
+          <div class="cyan-btn" style="cursor:default;">Get Started</div>
+          <div style="text-align:center;font-size:11px;color:#333;padding:12px 0 8px;">Skip intro</div>
+        </div>
+      </div>
+
+      <!-- S3: DEVICE PAIRING -->
+      <div class="screen" id="s3">
+        <div class="si" style="padding-top:14px;">
+          <div style="font-size:11px;color:#444;margin-bottom:16px;font-family:'JetBrains Mono',monospace;">← back</div>
+          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;">Connect your band</div>
+          <div style="font-size:12px;color:#555;margin-bottom:24px;line-height:1.6;">Make sure your FormAura band is charged and nearby.</div>
+          <div style="display:flex;justify-content:center;margin-bottom:24px;">
+            <div style="position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;">
+              <svg width="180" height="180" viewBox="0 0 180 180" fill="none" style="position:absolute;">
+                <circle cx="90" cy="90" r="84" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+                <circle cx="90" cy="90" r="66" stroke="rgba(0,229,255,0.22)" stroke-width="1"/>
+                <circle cx="90" cy="90" r="48" stroke="rgba(0,229,255,0.45)" stroke-width="1"/>
+                <path d="M90 6 A84 84 0 0 1 166 50" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M174 130 A84 84 0 0 1 18 148" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+              <div style="width:78px;height:78px;border-radius:50%;background:#141414;border:1px solid #222;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;">
+                <svg width="38" height="28" viewBox="0 0 38 28" fill="none">
+                  <rect x="1" y="5" width="36" height="18" rx="9" stroke="#00E5FF" stroke-width="1.5"/>
+                  <rect x="8" y="10" width="22" height="8" rx="4" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+                  <circle cx="19" cy="14" r="3.5" fill="#00E5FF" opacity="0.85"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div style="background:#141414;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid #00E5FF;margin-bottom:10px;">
+            <svg width="22" height="16" viewBox="0 0 38 28" fill="none" style="flex-shrink:0;">
+              <rect x="1" y="5" width="36" height="18" rx="9" stroke="#00E5FF" stroke-width="1.5"/>
+              <circle cx="19" cy="14" r="3" fill="#00E5FF" opacity="0.8"/>
+            </svg>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:700;color:#fff;">FormAura Band — 001</div>
+              <div style="font-size:11px;color:#00E5FF;">Ready to connect</div>
+            </div>
+            <div style="background:#00E5FF;border-radius:8px;padding:7px 14px;font-size:11px;font-weight:800;color:#0A0A0A;">Connect</div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:#333;font-family:'JetBrains Mono',monospace;">Scanning for devices...</div>
+        </div>
+      </div>
+
+      <!-- S4: HOME DASHBOARD -->
+      <div class="screen" id="s4">
+        <div class="si" style="padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+              <div style="font-size:11px;color:#444;">Good morning,</div>
+              <div style="font-size:19px;font-weight:800;color:#fff;">Adithyan</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="background:#141414;border-radius:10px;padding:4px 10px;display:flex;align-items:center;gap:5px;">
+                <div style="width:6px;height:6px;border-radius:50%;background:#00E5FF;"></div>
+                <span style="font-size:9px;color:#00E5FF;font-weight:700;letter-spacing:0.5px;">BAND ON</span>
+              </div>
+              <div style="width:34px;height:34px;border-radius:50%;background:#141414;border:1.5px solid #222;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#00E5FF;">AR</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:14px;">
+            <div class="card" style="flex:1;border-left:3px solid #00E5FF;border-radius:0 12px 12px 0;padding:11px;">
+              <div style="font-size:10px;color:#444;margin-bottom:6px;display:flex;align-items:center;gap:4px;">
+                <svg width="11" height="11" fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                Heart Rate
+              </div>
+              <div style="font-size:24px;font-weight:800;color:#fff;line-height:1;">72 <span style="font-size:11px;font-weight:400;color:#444;">BPM</span></div>
+            </div>
+            <div class="card" style="flex:1;border-left:3px solid #00E5FF;border-radius:0 12px 12px 0;padding:11px;">
+              <div style="font-size:10px;color:#444;margin-bottom:6px;display:flex;align-items:center;gap:4px;">
+                <svg width="11" height="11" fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Today's Reps
+              </div>
+              <div style="font-size:24px;font-weight:800;color:#fff;line-height:1;">0 <span style="font-size:11px;font-weight:400;color:#444;">reps</span></div>
+            </div>
+          </div>
+          <div style="font-size:9px;color:#333;font-weight:700;letter-spacing:2px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;">TODAY'S WORKOUT</div>
+          <div class="card" style="border-left:3px solid #00E5FF;border-radius:0 14px 14px 0;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;padding:14px;">
+            <div>
+              <div class="pill" style="margin-bottom:6px;">STRENGTH</div>
+              <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:3px;">Upper Body Strength</div>
+              <div style="font-size:10px;color:#444;">12 exercises · 40 min · Intermediate</div>
+            </div>
+            <svg width="16" height="16" fill="none" stroke="#333" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div style="font-size:9px;color:#333;font-weight:700;letter-spacing:2px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;">RECENT SESSIONS</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px;">
+              <div><div style="font-size:12px;color:#fff;font-weight:600;">Full Body HIIT</div><div style="font-size:10px;color:#444;">Yesterday</div></div>
+              <div style="font-size:11px;color:#444;">86 reps</div>
+            </div>
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 13px;">
+              <div><div style="font-size:12px;color:#fff;font-weight:600;">Yoga Flow</div><div style="font-size:10px;color:#444;">2 days ago</div></div>
+              <div style="font-size:11px;color:#444;">54 reps</div>
+            </div>
+          </div>
+        </div>
+        <div class="s-nav">
+          <div class="ni a"><svg fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span><div class="ndot"></div></div>
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Stats</span></div>
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Workout</span></div>
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- S5: WORKOUT SELECTION -->
+      <div class="screen" id="s5">
+        <div class="si" style="padding-top:14px;">
+          <div style="font-size:11px;color:#444;margin-bottom:14px;font-family:'JetBrains Mono',monospace;">← back</div>
+          <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:14px;">Choose Workout</div>
+          <div style="display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;">
+            <div style="background:#00E5FF;border-radius:18px;padding:6px 14px;font-size:10px;font-weight:800;color:#0A0A0A;">All</div>
+            <div style="background:#141414;border-radius:18px;padding:6px 14px;font-size:10px;color:#444;border:1px solid #1e1e1e;">Strength</div>
+            <div style="background:#141414;border-radius:18px;padding:6px 14px;font-size:10px;color:#444;border:1px solid #1e1e1e;">Cardio</div>
+            <div style="background:#141414;border-radius:18px;padding:6px 14px;font-size:10px;color:#444;border:1px solid #1e1e1e;">Recovery</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="card" style="border-left:3px solid #00E5FF;border-radius:0 13px 13px 0;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Strength Training</div>
+                <div style="font-size:10px;color:#444;margin-bottom:5px;">8 exercises · 35 min</div>
+                <div class="pill">INTERMEDIATE</div>
+              </div>
+              <svg width="14" height="14" fill="none" stroke="#333" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="card" style="border-left:3px solid #FF6B6B;border-radius:0 13px 13px 0;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">HIIT Cardio</div>
+                <div style="font-size:10px;color:#444;margin-bottom:5px;">10 exercises · 25 min</div>
+                <div style="background:rgba(255,107,107,0.08);color:#FF6B6B;border:1px solid rgba(255,107,107,0.2);border-radius:6px;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:1px;display:inline-block;">ADVANCED</div>
+              </div>
+              <svg width="14" height="14" fill="none" stroke="#333" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="card" style="border-left:3px solid #A8E6CF;border-radius:0 13px 13px 0;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Yoga Flow</div>
+                <div style="font-size:10px;color:#444;margin-bottom:5px;">12 exercises · 45 min</div>
+                <div style="background:rgba(168,230,207,0.08);color:#A8E6CF;border:1px solid rgba(168,230,207,0.2);border-radius:6px;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:1px;display:inline-block;">BEGINNER</div>
+              </div>
+              <svg width="14" height="14" fill="none" stroke="#333" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="card" style="border-left:3px solid #333;border-radius:0 13px 13px 0;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Recovery Stretch</div>
+                <div style="font-size:10px;color:#444;margin-bottom:5px;">6 exercises · 20 min</div>
+                <div style="background:#161616;color:#444;border:1px solid #222;border-radius:6px;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:1px;display:inline-block;">ALL LEVELS</div>
+              </div>
+              <svg width="14" height="14" fill="none" stroke="#333" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="s-nav">
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Stats</span></div>
+          <div class="ni a"><svg fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>Workout</span><div class="ndot"></div></div>
+          <div class="ni"><svg fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+        </div>
+      </div>
+
+      <!-- S6: ACTIVE WORKOUT -->
+      <div class="screen" id="s6">
+        <div class="si" style="padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <svg width="18" height="18" fill="none" stroke="#444" stroke-width="1.5" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span style="font-size:12px;font-weight:700;color:#fff;">Upper Body Strength</span>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <div style="width:6px;height:6px;border-radius:50%;background:#FF4444;"></div>
+              <span style="font-size:9px;font-weight:800;color:#FF4444;letter-spacing:1.5px;font-family:'JetBrains Mono',monospace;">LIVE</span>
+            </div>
+          </div>
+          <div class="rep-ring">
+            <svg width="180" height="180" viewBox="0 0 180 180" style="position:absolute;">
+              <circle cx="90" cy="90" r="82" stroke="#1A1A1A" stroke-width="7" fill="none"/>
+              <path d="M90 8 A82 82 0 1 1 43 163" stroke="#00E5FF" stroke-width="7" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div style="display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;">
+              <div style="font-size:62px;font-weight:800;color:#fff;line-height:1;" id="repCount">8</div>
+              <div style="font-size:10px;color:#444;font-weight:700;letter-spacing:2.5px;font-family:'JetBrains Mono',monospace;">REPS</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:18px;margin-bottom:14px;">
+            <div class="card" style="flex:1;padding:10px 8px;text-align:center;">
+              <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;">134</div>
+              <div style="font-size:9px;color:#FF6B6B;font-weight:700;letter-spacing:0.5px;">BPM</div>
+            </div>
+            <div class="card" style="flex:1;padding:10px 8px;text-align:center;">
+              <div style="font-size:12px;font-weight:800;color:#00E5FF;margin-bottom:3px;">GOOD</div>
+              <div style="font-size:9px;color:#444;font-weight:700;letter-spacing:0.5px;">POSTURE</div>
+            </div>
+            <div class="card" style="flex:1;padding:10px 8px;text-align:center;">
+              <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:3px;">12:34</div>
+              <div style="font-size:9px;color:#444;font-weight:700;letter-spacing:0.5px;">TIME</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="flex:1;">
+              <div style="font-size:9px;color:#333;letter-spacing:1.5px;margin-bottom:3px;font-family:'JetBrains Mono',monospace;">NEXT EXERCISE</div>
+              <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:2px;">Dumbbell Shoulder Press</div>
+              <div style="font-size:10px;color:#444;">3 sets · 12 reps</div>
+            </div>
+            <div style="width:44px;height:44px;border-radius:10px;background:#1A1A1A;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="20" height="20" fill="none" stroke="#333" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12M3 8h18M3 16h18"/></svg>
+            </div>
+          </div>
+          <div style="background:rgba(255,68,68,0.07);border:1px solid rgba(255,68,68,0.3);border-radius:13px;height:46px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#FF4444;cursor:pointer;letter-spacing:0.5px;">End Workout</div>
+        </div>
+      </div>
+
+      <!-- S7: POSTURE ALERT -->
+      <div class="screen" id="s7" style="background:#0A0A0A;">
+        <div class="overlay-bg">
+          <div class="modal">
+            <div style="text-align:center;margin-bottom:16px;">
+              <div style="width:48px;height:48px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+                <svg width="48" height="48" fill="none" viewBox="0 0 48 48">
+                  <path d="M24 4L44 42H4L24 4Z" stroke="#FF6B6B" stroke-width="2" fill="rgba(255,107,107,0.06)" stroke-linejoin="round"/>
+                  <line x1="24" y1="20" x2="24" y2="30" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="36" r="1.8" fill="#FF6B6B"/>
+                </svg>
+              </div>
+              <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;">Posture Correction</div>
+              <div style="font-size:12px;color:#666;line-height:1.65;">Your shoulders are raised too high. Lower them and engage your core to protect your spine.</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:16px;">
+              <div style="flex:1;background:#1A1A1A;border-radius:11px;padding:12px;text-align:center;">
+                <div style="font-size:8.5px;color:#FF6B6B;font-weight:700;letter-spacing:1px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;">INCORRECT</div>
+                <svg width="54" height="72" viewBox="0 0 54 72" fill="none">
+                  <circle cx="27" cy="10" r="7" fill="#2a2a2a" stroke="#FF6B6B" stroke-width="1.5"/>
+                  <line x1="27" y1="17" x2="27" y2="46" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="25" x2="8" y2="17" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="25" x2="46" y2="17" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="8" cy="16" r="3.5" stroke="#FF6B6B" stroke-width="1.5" fill="none"/>
+                  <circle cx="46" cy="16" r="3.5" stroke="#FF6B6B" stroke-width="1.5" fill="none"/>
+                  <line x1="27" y1="46" x2="16" y2="65" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="46" x2="38" y2="65" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M6 11 L8 7 L10 11" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M44 11 L46 7 L48 11" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div style="flex:1;background:#1A1A1A;border-radius:11px;padding:12px;text-align:center;">
+                <div style="font-size:8.5px;color:#00E5FF;font-weight:700;letter-spacing:1px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;">CORRECT</div>
+                <svg width="54" height="72" viewBox="0 0 54 72" fill="none">
+                  <circle cx="27" cy="10" r="7" fill="#2a2a2a" stroke="#00E5FF" stroke-width="1.5"/>
+                  <line x1="27" y1="17" x2="27" y2="46" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="25" x2="8" y2="27" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="25" x2="46" y2="27" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="8" cy="27" r="3.5" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.08)"/>
+                  <circle cx="46" cy="27" r="3.5" stroke="#00E5FF" stroke-width="1.5" fill="rgba(0,229,255,0.08)"/>
+                  <line x1="27" y1="46" x2="16" y2="65" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="27" y1="46" x2="38" y2="65" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                  <polyline points="6,29 10,25 14,29" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                  <polyline points="40,29 44,25 48,29" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cyan-btn">Got It</div>
+            <div style="text-align:center;font-size:11px;color:#333;margin-top:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;">Show me how →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S8: WORKOUT COMPLETE -->
+      <div class="screen" id="s8">
+        <div class="si" style="padding-top:20px;align-items:center;">
+          <div style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <div style="position:absolute;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,0.08) 0%,transparent 70%);"></div>
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="36" stroke="#00E5FF" stroke-width="2.5"/>
+              <polyline points="22,40 34,52 58,26" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div style="font-size:22px;font-weight:800;color:#fff;text-align:center;margin-bottom:4px;">Workout Complete</div>
+          <div style="font-size:12px;color:#444;margin-bottom:18px;font-family:'JetBrains Mono',monospace;">Upper Body Strength</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;margin-bottom:12px;">
+            <div class="card" style="text-align:center;padding:13px 10px;">
+              <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:3px;">94</div>
+              <div style="font-size:9px;color:#444;font-family:'JetBrains Mono',monospace;">TOTAL REPS</div>
+            </div>
+            <div class="card" style="text-align:center;padding:13px 10px;">
+              <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:3px;">38<span style="font-size:11px;font-weight:400;color:#444;"> min</span></div>
+              <div style="font-size:9px;color:#444;font-family:'JetBrains Mono',monospace;">DURATION</div>
+            </div>
+            <div class="card" style="text-align:center;padding:13px 10px;">
+              <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:3px;">310<span style="font-size:10px;font-weight:400;color:#444;"> kcal</span></div>
+              <div style="font-size:9px;color:#FF6B6B;font-family:'JetBrains Mono',monospace;">CALORIES</div>
+            </div>
+            <div class="card" style="text-align:center;padding:13px 10px;">
+              <div style="font-size:20px;font-weight:800;color:#A8E6CF;margin-bottom:3px;">87%</div>
+              <div style="font-size:9px;color:#444;font-family:'JetBrains Mono',monospace;">POSTURE</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#333;text-align:center;margin-bottom:14px;line-height:1.7;font-family:'JetBrains Mono',monospace;">Posture improved 14% from last week.</div>
+          <div class="cyan-btn" style="margin-bottom:9px;">Back to Home</div>
+          <div style="width:100%;height:44px;border:1px solid #1e1e1e;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#444;cursor:pointer;">View Full Summary</div>
+        </div>
+      </div>
+
+      <!-- S9: HOLOGRAM PREVIEW -->
+      <div class="screen" id="s9">
+        <div style="font-size:11px;color:#444;padding:14px 18px 0;font-family:'JetBrains Mono',monospace;">← back</div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;">
+          <svg width="290" height="290" viewBox="0 0 290 290" fill="none">
+            <line x1="30" y1="272" x2="260" y2="272" stroke="#1A1A1A" stroke-width="1"/>
+            <line x1="50" y1="262" x2="240" y2="262" stroke="#161616" stroke-width="0.5"/>
+            <line x1="145" y1="272" x2="80" y2="200" stroke="#141414"/>
+            <line x1="145" y1="272" x2="210" y2="200" stroke="#141414"/>
+            <line x1="145" y1="272" x2="113" y2="200" stroke="#141414"/>
+            <line x1="145" y1="272" x2="177" y2="200" stroke="#141414"/>
+            <ellipse cx="145" cy="270" rx="24" ry="8" fill="#141414" stroke="#00E5FF" stroke-width="1"/>
+            <circle cx="145" cy="264" r="4.5" fill="#00E5FF" opacity="0.8"/>
+            <path d="M120 264 L145 100 L170 264Z" fill="rgba(0,229,255,0.06)"/>
+            <circle cx="145" cy="76" r="15" fill="rgba(0,229,255,0.2)" stroke="#00E5FF" stroke-width="1.5"/>
+            <line x1="145" y1="91" x2="145" y2="155" stroke="rgba(0,229,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="145" y1="112" x2="118" y2="132" stroke="rgba(0,229,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="145" y1="112" x2="172" y2="132" stroke="rgba(0,229,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="145" y1="155" x2="128" y2="198" stroke="rgba(0,229,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="145" y1="155" x2="162" y2="198" stroke="rgba(0,229,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M133 73 Q137 69 141 73" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M149 73 Q153 69 157 73" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="145" y1="99" x2="145" y2="135" stroke="rgba(255,255,255,0.03)" stroke-width="10"/>
+            <rect x="162" y="102" width="70" height="26" rx="7" fill="#141414" stroke="rgba(0,229,255,0.3)" stroke-width="1"/>
+            <text x="167" y="114" fill="#00E5FF" font-size="7.5" font-family="monospace" font-weight="800">FORM: PERFECT</text>
+            <text x="167" y="124" fill="#444" font-size="7.5" font-family="monospace">×8 reps</text>
+            <line x1="160" y1="115" x2="156" y2="115" stroke="rgba(0,229,255,0.35)" stroke-width="1"/>
+            <ellipse cx="145" cy="270" rx="55" ry="14" fill="rgba(0,229,255,0.03)"/>
+          </svg>
+        </div>
+        <div style="padding:0 18px 20px;">
+          <div style="font-size:22px;font-weight:800;color:#fff;margin-bottom:7px;">Train anywhere.</div>
+          <div style="font-size:12px;color:#555;line-height:1.7;margin-bottom:14px;">The FormAura pod projects your coach at full human scale — no glasses, no phone, just presence.</div>
+          <div style="display:flex;gap:8px;">
+            <div style="background:#141414;border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:6px;">
+              <svg width="12" height="12" fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="M1.05 12H23M1.05 12A11 11 0 0112 1M1.05 12A11 11 0 0012 23"/></svg>
+              <span style="font-size:11px;color:#ccc;font-weight:600;">Real-time sync</span>
+            </div>
+            <div style="background:#141414;border-radius:9px;padding:8px 11px;display:flex;align-items:center;gap:6px;">
+              <svg width="12" height="12" fill="none" stroke="#00E5FF" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span style="font-size:11px;color:#ccc;font-weight:600;">Life-size projection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /phone -->
+  </div><!-- /phone-wrap -->
+</div><!-- /stage -->
+
+<!-- Info panel -->
+<div class="info">
+  <div class="info-tag">FormAura Prototype</div>
+  <div class="screen-counter" id="counterNum">01</div>
+  <div class="screen-total" id="counterTotal">/ 09 screens</div>
+  <div class="progress-dots" id="dots"></div>
+  <div class="info-title" id="infoTitle">Splash</div>
+  <div class="info-desc" id="infoDesc">Launch moment — band device with cyan pulse rings.</div>
+  <div class="nav-btns">
+    <button class="btn-next" id="btnNext" onclick="advance(1)">
+      <span id="nextLabel">Onboarding</span>
+      <span>→</span>
+    </button>
+    <button class="btn-prev" id="btnPrev" onclick="advance(-1)" disabled>
+      <span>←</span>
+      <span id="prevLabel">Previous</span>
+    </button>
+  </div>
+</div>
+
+<script>
+const screens=[
+  {id:'s1',title:'Splash',desc:'Launch moment — band device with cyan pulse rings.'},
+  {id:'s2',title:'Onboarding',desc:'AR coach illustration, HUD overlay, hero CTA.'},
+  {id:'s3',title:'Device Pairing',desc:'Radar scan animation — connecting the wristband.'},
+  {id:'s4',title:'Home Dashboard',desc:'Stats, today\'s workout card, recent sessions, nav.'},
+  {id:'s5',title:'Workout Selection',desc:'Filter pills and four workout cards with difficulty.'},
+  {id:'s6',title:'Active Workout',desc:'Live rep counter ring, posture status, HUD stats.'},
+  {id:'s7',title:'Posture Alert',desc:'Correction modal — incorrect vs correct body diagrams.'},
+  {id:'s8',title:'Workout Complete',desc:'Celebration screen with four result stat cards.'},
+  {id:'s9',title:'Hologram Coach',desc:'Showpiece — full-scale hologram pod projection scene.'}
+];
+
+let cur=0;
+
+const dotsEl=document.getElementById('dots');
+screens.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='pdot'+(i===0?' current':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(idx){
+  if(idx===cur)return;
+  const prev=cur;
+  cur=idx;
+  const prevEl=document.getElementById(screens[prev].id);
+  const nextEl=document.getElementById(screens[cur].id);
+  prevEl.classList.remove('active','enter');
+  prevEl.classList.add('exit');
+  setTimeout(()=>{prevEl.classList.remove('exit');},350);
+  nextEl.classList.remove('exit');
+  nextEl.classList.add('active','enter');
+  setTimeout(()=>{nextEl.classList.remove('enter');},450);
+  updateUI();
+}
+
+function advance(dir){
+  const next=cur+dir;
+  if(next<0||next>=screens.length)return;
+  goTo(next);
+}
+
+function updateUI(){
+  const s=screens[cur];
+  document.getElementById('counterNum').textContent=String(cur+1).padStart(2,'0');
+  document.getElementById('infoTitle').textContent=s.title;
+  document.getElementById('infoDesc').textContent=s.desc;
+  document.getElementById('btnPrev').disabled=cur===0;
+  const btnNext=document.getElementById('btnNext');
+  if(cur===screens.length-1){
+    btnNext.style.opacity='0.3';
+    btnNext.disabled=true;
+    document.getElementById('nextLabel').textContent='Last screen';
+  }else{
+    btnNext.style.opacity='1';
+    btnNext.disabled=false;
+    document.getElementById('nextLabel').textContent=screens[cur+1].title;
+  }
+  document.getElementById('prevLabel').textContent=cur>0?screens[cur-1].title:'Start';
+  const dots=dotsEl.children;
+  for(let i=0;i<dots.length;i++){
+    dots[i].className='pdot'+(i<cur?' done':i===cur?' current':'');
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')advance(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')advance(-1);
+});
+
+updateUI();
+</script>
+</body>
+</html>

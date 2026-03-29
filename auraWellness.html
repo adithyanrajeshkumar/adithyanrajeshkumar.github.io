@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Wellness App — Adithyan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .screens-embed {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 3rem 0;
+      background: #f5f0eb;
+    }
+    .screens-embed iframe {
+      width: 100%;
+      height: 900px;
+      border: none;
+      display: block;
+    }
+    .embed-label {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .embed-label::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html#work" class="back-link">← Back</a>
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">AD</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="project-hero">
+    <span class="label">UI/UX · Figma · Product Design — 2025</span>
+    <h1>Aura — <em>Wellness App</em></h1>
+    <div class="project-meta">
+      <div class="meta-item">
+        <span class="meta-label">Type</span>
+        <span class="meta-value">UI/UX Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Discipline</span>
+        <span class="meta-value">Product Design · Visual Design</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">Figma · Wireframing</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Year</span>
+        <span class="meta-value">2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-body">
+
+    <p>
+      Mental health apps often feel clinical, transactional, or overwhelming —
+      the opposite of what someone reaching out for support needs. Aura is
+      designed around a single principle: be a calm, trustworthy companion
+      for daily emotional wellbeing.
+    </p>
+    <p>
+      The app offers mood tracking, peer group sessions, guided meditation,
+      calming playlists, journaling and streak tracking — unified under
+      a warm visual language that says <em>it's okay not to be okay.</em>
+    </p>
+
+    <h3>Design Process</h3>
+    <p>
+      The process began on paper — low-fidelity wireframe sketches mapping
+      the full user flow from landing to sign-up, across Home, About, Login,
+      and User Account screens. This early structural work defined the
+      information hierarchy before any visual decisions were made.
+    </p>
+
+    <div class="img-full">
+      <img src="assets/wellness/wireframe.jpg" alt="Hand-drawn wireframe sketches of app user flow" />
+    </div>
+
+    <h3>All Screens</h3>
+    <p>
+      The complete screen flow — from splash to onboarding, home dashboard,
+      mood check-in, meditation, sound playlists, journaling and user profile.
+      Scroll through all 10 screens below.
+    </p>
+
+    <div class="screens-embed">
+      <div class="embed-label">Interactive screens — scroll to explore all 10</div>
+      <iframe src="auraScreens.html" title="Aura Wellness App Screens" loading="lazy"></iframe>
+    </div>
+
+    <h3>Visual Language</h3>
+    <p>
+      The palette is soft and warm — blush pinks, dusty purples, and peachy
+      neutrals — chosen to feel emotionally safe rather than exciting.
+      Rounded shapes and friendly illustrated characters reinforce the app's
+      compassionate tone. The mood selector lets users communicate how they
+      feel through icons rather than words, reducing friction of self-reporting.
+    </p>
+    <p>
+      Dark mode is offered throughout for nighttime journaling and wind-down
+      sessions, switching the palette to deep indigo tones while keeping
+      warmth in the accent colours.
+    </p>
+
+    <h3>From Sketch to Screen</h3>
+    <p>
+      Each screen began as a rough hand-drawn wireframe — blocking layout,
+      hierarchy and key interactions before any colour or detail was applied.
+      The mid-fidelity pass introduced the Aura visual language: the warm
+      palette, the illustrated figures, and the typographic tone.
+    </p>
+
+    <div style="width:100%;border:1px solid var(--border);border-radius:4px;overflow:hidden;margin:2rem 0;">
+      <div style="padding:0.8rem 1.5rem;border-bottom:1px solid var(--border);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);background:var(--surface);display:flex;align-items:center;gap:0.6rem;">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;"></span>
+        Wireframe progression — sketch to mid-fidelity
+      </div>
+      <iframe src="auraWireframes.html" style="width:100%;height:520px;border:none;display:block;background:#faf8f5;" scrolling="no" loading="lazy"></iframe>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>© 2025 Adithyan Rajesh Kumar</span>
+    <span>AD</span>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
